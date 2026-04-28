@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Header from "./components/Header";
 import Home from "./pages/Home";
-import CountryPage from "./pages/CountryPage"; // ✅ correct place
-import NotFound from "./pages/NotFound";
+import CountryPage from "./pages/CountryPage";
+import Favourites from "./pages/Favourites";
+import Header from "./components/Header";
 
 function App() {
   return (
@@ -10,9 +10,8 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/country/:code" element={<CountryPage />} /> {/* ✅ correct */}
-        <Route path="/favourites" element={<div>Favourites Page</div>} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="/country/:code" element={<CountryPage />} />
+        <Route path="/favourites" element={<Favourites />} />
       </Routes>
     </BrowserRouter>
   );
